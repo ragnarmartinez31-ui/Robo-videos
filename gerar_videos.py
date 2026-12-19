@@ -7,7 +7,11 @@ Monta MP4 vertical 9:16 (1080x1920), 15 segundos, 4 cenas:
   8-12s  nota/vendidos (tremidinha de celular)
   12-15s COMENTA QUERO (fundo laranja)
 
-Os produtos vêm do produtos.json (você preenche com os dados reais do anúncio).
+Os produtos vêm do produtos.json. Na integração Muse + GitHub, o Muse
+prepara cada produto completo: nome, preços, nota, vendidos, foto (em fotos/),
+fala (narração humanizada pronta), legenda, hashtags e prompt de vídeo.
+Se fala/legenda/prompt vierem prontos, o robô usa exatamente eles; se
+vierem vazios, gera automático só com os fatos do JSON.
 O robô NÃO inventa produto, preço, nota nem vendido: campo vazio fica fora do vídeo.
 Foto: pode ser link (https://...) ou arquivo na pasta fotos/.
 Narração: voz em português (gTTS). Se a voz falhar, o vídeo sai com trilha
@@ -170,10 +174,13 @@ def montar_textos(p):
     nota = p.get("nota")
     vendidos = p.get("vendidos")
 
-    # Narração humanizada: só com fato que veio do produtos.json,
+    # Fala pronta do Muse tem prioridade ("fala" é o nome novo;
+    # "narracao" continua aceito por compatibilidade).
+    # Sem fala pronta, gera humanizada só com fato do produtos.json,
     # sem inventar uso, compra ou resultado.
-    if p.get("narracao"):
-        narracao = p["narracao"]
+    fala_pronta = (p.get("fala") or p.get("narracao") or "").strip()
+    if fala_pronta:
+        narracao = fala_pronta
     else:
         partes = [f"Gente, olha esse achadinho: {nome}."]
         if anterior and preco:
@@ -190,12 +197,21 @@ def montar_textos(p):
         partes.append("Comenta QUERO que eu te mando o link.")
         narracao = " ".join(partes)
 
-    if p.get("legenda"):
-        legenda = p["legenda"]
+    hashtags = (p.get("hashtags") or "").strip()
+    if (p.get("legenda") or "").strip():
+        legenda = p["legenda"].strip()
+        # Se o Muse mandou hashtags separadas e elas ainda não estão
+        # na legenda, junta no fim (sem duplicar).
+        if hashtags and hashtags not in legenda:
+            legenda = legenda + "\n" + hashtags
     else:
-        hashtags = p.get("hashtags") or "#achadinhosshopee #shopee #promocao"
+        hashtags = hashtags or "#achadinhosshopee #shopee #promocao"
         linha_preco = f" por {preco}" if preco else ""
         legenda = f"Gente, olha esse achadinho 😱 {nome}{linha_preco}. Comenta QUERO que eu te mando o link 👇\n{hashtags}"
+
+    # Prompt pronto do Muse tem prioridade; senão monta o padrão humanizado.
+    if (p.get("prompt") or "").strip():
+        return narracao, legenda, p["prompt"].strip()
 
     prompt = (
         f"Vídeo vertical 9:16, 15 segundos, mulher adulta brasileira em casa real, "

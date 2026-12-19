@@ -1,20 +1,38 @@
 [
   {
-    "nome": "EXEMPLO — troque pelo produto real",
-    "preco_anterior": 59.90,
-    "preco_atual": 29.90,
+    "nome": "EXEMPLO 1 — troque pelo produto real",
+    "preco_anterior": 59.9,
+    "preco_atual": 29.9,
     "nota": 4.9,
     "vendidos": "10 mil+",
     "foto": "fotos/exemplo-foto.jpg",
-    "hashtags": "#achadinhosshopee #shopee #promocao"
+    "fala": "Gente, olha esse achadinho. Era cinquenta e nove e noventa, agora tá vinte e nove e noventa. Nota quatro vírgula nove e mais de dez mil vendidos. Comenta QUERO que eu te mando o link.",
+    "legenda": "Gente, olha esse achadinho 😱 EXEMPLO 1 por R$ 29,90. Comenta QUERO que eu te mando o link 👇",
+    "hashtags": "#achadinhosshopee #shopee #promocao",
+    "prompt": "Vídeo vertical 9:16, 15 segundos, mulher adulta brasileira em casa real, luz natural de janela, câmera de celular na mão com tremidinha leve, pele real, mãos naturais sem dedo a mais. Ela mostra o produto da foto de referência de perto, gira devagar e olha pra ele, não fica encarando a câmera. Produto fiel à foto, sem texto inventado na tela, sem marca d'água. Narração em português brasileiro, voz de amiga: \"Gente, olha esse achadinho. Era cinquenta e nove e noventa, agora tá vinte e nove e noventa. Comenta QUERO que eu te mando o link.\" Sem promessa de resultado, sem dizer que comprou ou usou se não aconteceu."
   },
   {
-    "nome": "EXEMPLO 2 — apague ou troque",
+    "nome": "EXEMPLO 2 — troque pelo produto real",
+    "preco_anterior": 89.9,
+    "preco_atual": 44.9,
+    "nota": 4.8,
+    "vendidos": "5 mil+",
+    "foto": "fotos/exemplo-foto-2.jpg",
+    "fala": "Amiga, sério, olha o preço disso aqui. De oitenta e nove e noventa por quarenta e quatro e noventa. Comenta QUERO que eu te mando o link pra você conferir.",
+    "legenda": "Amiga, olha esse preço 😱 EXEMPLO 2 de R$ 89,90 por R$ 44,90. Comenta QUERO que eu te mando o link 👇",
+    "hashtags": "#achadinhosshopee #oferta #shopeebrasil",
+    "prompt": "Vídeo vertical 9:16, 15 segundos, brasileira adulta no quarto, luz de janela, celular na mão com balanço leve, pele real com poros, unha normal. Ela segura o produto da foto de referência, aproxima da câmera, gira mostrando os lados e sorri olhando pro produto. Produto igual ao da foto, sem texto na tela, sem dedo a mais. Narração em português, voz jovem de amiga com pausas naturais: \"Amiga, sério, olha o preço disso aqui. De oitenta e nove e noventa por quarenta e quatro e noventa. Comenta QUERO que eu te mando o link.\" Sem inventar uso ou resultado."
+  },
+  {
+    "nome": "EXEMPLO 3 — troque pelo produto real",
     "preco_anterior": "",
     "preco_atual": 19.99,
     "nota": "",
     "vendidos": "",
-    "foto": "",
-    "hashtags": "#achadinhosshopee #oferta"
+    "foto": "fotos/exemplo-foto-3.jpg",
+    "fala": "Gente, achei esse aqui por dezenove e noventa e nove. Confere as avaliações lá no anúncio. Comenta QUERO que eu te mando o link.",
+    "legenda": "Gente, achei esse por R$ 19,99 ✨ EXEMPLO 3, confere lá. Comenta QUERO que eu te mando o link 👇",
+    "hashtags": "#achadinhosshopee #promocao",
+    "prompt": "Vídeo vertical 9:16, 15 segundos, mulher adulta brasileira em casa de verdade, mesa com bagunça leve, luz do dia, câmera de celular tremendo de leve. Ela mostra o produto da foto de referência na mão, abre/mostra de perto e aponta pra ele. Produto fiel à foto, sem texto inventado, sem pele de plástico. Narração em português brasileiro, tom de conversa entre amigas: \"Gente, achei esse aqui por dezenove e noventa e nove. Comenta QUERO que eu te mando o link.\" Campo sem dado confirmado fica fora da fala: nada de nota ou vendido inventado."
   }
 ]

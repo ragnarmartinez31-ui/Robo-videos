@@ -1,5 +1,9 @@
 # ROBÔ CAUÃ — Vídeos grátis no GitHub Actions
 
+> **Integração Muse + GitHub:** o Muse prepara foto, fala, legenda,
+> hashtags e prompt de cada produto, sobe no GitHub, o robô gera os vídeos
+> e o Muse baixa e entrega. Leia o **GUIA-INTEGRACAO.md**.
+
 Robô que monta vídeo vertical **9:16 (1080x1920), 15 segundos, 4 cenas**,
 com foto do produto, zoom, tremidinha de celular, texto grande,
 narração em português e legenda pronta. Roda **grátis** no GitHub Actions.
