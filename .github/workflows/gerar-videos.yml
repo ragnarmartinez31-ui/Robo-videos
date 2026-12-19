@@ -1,0 +1,43 @@
+name: Gerar vídeos do ROBÔ CAUÃ
+
+on:
+  # Botão manual na aba Actions: "Run workflow"
+  workflow_dispatch:
+  # Automático todo dia. Horário do GitHub é UTC:
+  # 11:00 UTC = 08:00 no Brasil (pode atrasar alguns minutos, é normal).
+  schedule:
+    - cron: "0 11 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  gerar-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg e fonte
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Instalar dependências do robô
+        run: pip install -r requirements.txt
+
+      - name: ROBÔ, TRABALHA — gerar os vídeos
+        run: python gerar_videos.py
+
+      - name: Guardar os vídeos pra baixar (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-prontos
+          path: saida/
+          retention-days: 7
+          if-no-files-found: warn
