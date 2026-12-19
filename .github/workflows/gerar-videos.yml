@@ -7,13 +7,27 @@ on:
   # 11:00 UTC = 08:00 no Brasil (pode atrasar alguns minutos, é normal).
   schedule:
     - cron: "0 11 * * *"
+  # Quando o Muse sobe produtos/fotos novos, gera na hora também.
+  push:
+    paths:
+      - "produtos.json"
+      - "fotos/**"
+      - "gerar_videos.py"
 
 permissions:
   contents: read
 
+# Se uma rodada nova começar, cancela a antiga pra não gastar minuto à toa.
+concurrency:
+  group: gerar-videos
+  cancel-in-progress: true
+
 jobs:
   gerar-videos:
     runs-on: ubuntu-latest
+    # Tempo de sobra pra muitos produtos numa rodada só
+    # (cada vídeo leva poucos segundos; 60 min é o teto desta rodada).
+    timeout-minutes: 60
     steps:
       - name: Baixar os arquivos do repositório
         uses: actions/checkout@v4
